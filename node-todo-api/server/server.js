@@ -1,7 +1,7 @@
 const config = require('./config/config');
 const express = require('express');
 const bodyParser = require('body-parser');
-const {ObjectID} = require('mongodb');
+const {ObjectId} = require('mongodb');
 const _ = require('lodash');
 const bcrypt = require('bcryptjs');
 
@@ -39,7 +39,7 @@ app.get('/todos', authenticate, (req, res) => {
 
 app.get('/todos/:id', authenticate, (req, res) => {
     let id = req.params.id;
-    if (!ObjectID.isValid(id)) {
+    if (!ObjectId.isValid(id)) {
         res.status(404).send();
     }
     Todo.findOne({_id: id, _creator: req.user._id})
@@ -54,11 +54,11 @@ app.get('/todos/:id', authenticate, (req, res) => {
 
 app.delete('/todos/:id', authenticate, async (req, res) => {
     const id = req.params.id;
-    if (!ObjectID.isValid(id)) {
+    if (!ObjectId.isValid(id)) {
         res.status(404).send();
     }
     try {
-        const todo = await Todo.findOneAndRemove({_id: id, _creator: req.user._id});
+        const todo = await Todo.findOneAndDelete({_id: id, _creator: req.user._id});
         if (!todo) {
             res.status(404).send();
         }
@@ -71,7 +71,7 @@ app.delete('/todos/:id', authenticate, async (req, res) => {
 app.patch('/todos/:id', authenticate, (req, res) => {
     let id = req.params.id;
     var body = _.pick(req.body, ['text', 'completed']);
-    if (!ObjectID.isValid(id)) {
+    if (!ObjectId.isValid(id)) {
         res.status(404).send();
     }
     if (_.isBoolean(body.completed) && body.completed)  {
@@ -80,7 +80,7 @@ app.patch('/todos/:id', authenticate, (req, res) => {
         body.completed = false;
         body.completedAt = null;
     }
-    Todo.findOneAndUpdate({_id: id, _creator: req.user._id}, {$set: body}, {new: true})
+    Todo.findOneAndUpdate({_id: id, _creator: req.user._id}, {$set: body}, {returnDocument: 'after'})
         .then((todo) => { 
             if (!todo) {
                 res.status(404).send();

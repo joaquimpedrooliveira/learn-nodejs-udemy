@@ -3,7 +3,7 @@ const request = require('supertest');
 const { app } = require('../server');
 const { Todo } = require('../models/todo');
 const { User } = require('../models/user');
-const { ObjectID } = require('mongodb');
+const { ObjectId } = require('mongodb');
 const {todos, populateTodos, users, populateUsers} = require('./seed/seed.js');
 
 beforeEach(populateUsers);
@@ -79,7 +79,7 @@ describe('GET /todos/:id', () => {
 
     test('should return 404 if todo not found', (done) => {
         request(app)
-            .get(`/todos/${new ObjectID().toHexString()}`)
+            .get(`/todos/${new ObjectId().toHexString()}`)
             .set('x-auth', users[0].tokens[0].token)
             .expect(404)
             .end(done);
@@ -145,7 +145,7 @@ describe('DELETE /todos/:id', () => {
 
     test('should return 404 if todo not found', (done) => {
         request(app)
-            .delete(`/todos/${new ObjectID().toHexString()}`)
+            .delete(`/todos/${new ObjectId().toHexString()}`)
             .set('x-auth', users[1].tokens[0].token)
             .expect(404)
             .end(done);

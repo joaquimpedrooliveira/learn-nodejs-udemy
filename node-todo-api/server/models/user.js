@@ -55,7 +55,7 @@ UserSchema.methods.generateAuthToken = function() {
 
 UserSchema.methods.removeToken = function(token) {
     var user = this;
-    return user.update({
+    return user.updateOne({
         $pull: {
             tokens: {
                 token: token
@@ -100,20 +100,25 @@ UserSchema.statics.findByCredentials = function(email, password) {
     });
 };
 
-UserSchema.pre('save', function(next) {
+UserSchema.pre('save', function() {
     var user = this;
 
     if (user.isModified('password')) {
-        bcrypt.genSalt(10, (err, salt) => {
-            bcrypt.hash(user.password, salt, (err, hash) => {
-                user.password = hash;
-                next();
+        return new Promise((resolve, reject) => {
+            bcrypt.genSalt(10, (err, salt) => {
+                if (err) {
+                    return reject(err);
+                }
+                bcrypt.hash(user.password, salt, (err, hash) => {
+                    if (err) {
+                        return reject(err);
+                    }
+                    user.password = hash;
+                    resolve();
+                });
             });
         });
-    } else {
-        next();
     }
-
 });
 
 var User = mongoose.model('User', UserSchema);

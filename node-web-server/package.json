@@ -10,7 +10,7 @@
   "author": "Joaquim Oliveira",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.16.4",
-    "hbs": "^4.0.3"
+    "ejs": "^7.0.2",
+    "express": "^4.22.3"
   }
 }

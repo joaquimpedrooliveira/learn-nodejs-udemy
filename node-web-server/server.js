@@ -1,13 +1,11 @@
 const express = require('express');
-const hbs = require('hbs');
 const fs = require('fs');
 
 const port = process.env.PORT || 3000;
 
 const app = express();
 
-hbs.registerPartials(__dirname + '/views/partials');
-app.set('view engine', 'hbs');
+app.set('view engine', 'ejs');
 
 app.use((req, res, next) => {
     let now = new Date().toString();
@@ -22,31 +20,31 @@ app.use((req, res, next) => {
 });
 
 // app.use((req, res, next) => {
-//     res.render('maintenance.hbs', {
+//     res.render('maintenance', {
 //         pageTitle: 'Oooops!',
 //     })
 // });
 
 app.use(express.static(__dirname + '/public'));
 
-hbs.registerHelper('getCurrentYear', () => new Date().getFullYear());
-hbs.registerHelper('screamIt', (text) => text.toUpperCase());
+app.locals.getCurrentYear = () => new Date().getFullYear();
+app.locals.screamIt = (text) => text.toUpperCase();
 
 app.get('/', (req, res) => {
-    res.render('home.hbs', {
+    res.render('home', {
         pageTitle: 'Home Page',
         welcomeMessage: 'Welcome!'
     })
 });
 
 app.get('/about', (req, res) => {
-    res.render('about.hbs', {
+    res.render('about', {
         pageTitle: 'About Page',
     });
 })
 
 app.get('/projects', (req, res) => {
-    res.render('projects.hbs', {
+    res.render('projects', {
         pageTitle: 'Projects Page',
     });
 })

@@ -1,4 +1,4 @@
-const yargs = require('yargs');
+const yargs = require('yargs/yargs')(process.argv.slice(2));
 
 const geocode = require('./geocode/geocode');
 const weather = require('./weather/weather');

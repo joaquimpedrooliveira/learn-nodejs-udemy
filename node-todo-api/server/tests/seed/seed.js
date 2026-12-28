@@ -1,10 +1,10 @@
-const {ObjectID} = require('mongodb');
+const {ObjectId} = require('mongodb');
 const { Todo } = require('../../models/todo');
 const { User } = require('../../models/user');
 const jwt = require('jsonwebtoken');
 
-const userOneId = new ObjectID();
-const userTwoId = new ObjectID();
+const userOneId = new ObjectId();
+const userTwoId = new ObjectId();
 
 const users = [{
     _id: userOneId,
@@ -25,18 +25,18 @@ const users = [{
 }];
 
 const todos = [
-    { _id: new ObjectID() , text: 'First text todo', _creator: userOneId },
-    { _id: new ObjectID(), text: 'Second text todo', completed: true, completedAt: 2905, _creator: userTwoId}
+    { _id: new ObjectId() , text: 'First text todo', _creator: userOneId },
+    { _id: new ObjectId(), text: 'Second text todo', completed: true, completedAt: 2905, _creator: userTwoId}
 ];
 
 const populateTodos = (done) => {
-    Todo.remove({}).then(() => {
+    Todo.deleteMany({}).then(() => {
         Todo.insertMany(todos).then(() => done());
     });
 };
 
 const populateUsers = (done) => {
-    User.remove({}).then(() => {
+    User.deleteMany({}).then(() => {
         var userOne = new User(users[0]).save();
         var userTwo = new User(users[1]).save();
 

@@ -21,6 +21,15 @@
     "mocha": "^12.0.3",
     "rewire": "^9.0.1"
   },
+  "overrides": {
+    "glob": "^14.0.9",
+    "test-exclude": {
+      "minimatch": "11.0.28"
+    },
+    "mocha": {
+      "minimatch": "11.0.28"
+    }
+  },
   "jest": {
     "testMatch": [
       "**/*.jest.js"
